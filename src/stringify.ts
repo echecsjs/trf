@@ -25,6 +25,7 @@ import type { Game, TournamentData } from '@echecs/tournament';
 // Per-player round result reconstructed from CompletedRound[]
 interface ReconstructedResult {
   color: 'b' | 'w' | '-';
+  // eslint-disable-next-line unicorn/no-null -- null marks a bye with no opponent (public data shape)
   opponentId: string | null;
   result: string;
   round: number;
@@ -61,9 +62,9 @@ function writeAt(buffer: string[], col: number, value: string): void {
 }
 
 /**
- * Reconstruct per-player round results from completedRounds[].
- * Returns an array of result entries sorted by round number.
- */
+Reconstruct per-player round results from completedRounds[].
+Returns an array of result entries sorted by round number.
+*/
 function reconstructPlayerResults(
   player: Player,
   data: TournamentData,
@@ -364,9 +365,9 @@ export default function stringify(
   {
     const xxcParts: string[] = [
       ...(options?.useRankingId === true ? ['rank'] : []),
-      ...(version !== 'TRF26' && options?.initialColour !== undefined
-        ? [options.initialColour === 'W' ? 'white1' : 'black1']
-        : []),
+      ...(version === 'TRF26' || options?.initialColour === undefined
+        ? []
+        : [options.initialColour === 'W' ? 'white1' : 'black1']),
     ];
     if (xxcParts.length > 0) {
       lines.push(`XXC ${xxcParts.join(' ')}`);
@@ -550,10 +551,10 @@ export default function stringify(
       for (let index = 0; index < group.playerIds.length; index += 3) {
         const chunk = group.playerIds.slice(index, index + 3);
         const ids = chunk
-          .map((id) => Number(id).toString().padStart(3, '0').padStart(4))
+          .map((id) => String(Number(id)).padStart(3, '0').padStart(4))
           .join(' ');
         lines.push(
-          `240 ${type} ${group.round.toString().padStart(3, '0')} ${ids}`,
+          `240 ${type} ${String(group.round).padStart(3, '0')} ${ids}`,
         );
       }
     }
@@ -621,7 +622,7 @@ export default function stringify(
         .map((id) => (id === null ? '0000' : String(Number(id)).padStart(4)))
         .join(' ');
       lines.push(
-        `300 ${String(Number(ool.round)).padStart(3)} ${String(Number(ool.teamId)).padStart(3)} ${String(Number(ool.opponentTeamId)).padStart(3)} ${idPart}`,
+        `300 ${String(ool.round).padStart(3)} ${String(Number(ool.teamId)).padStart(3)} ${String(Number(ool.opponentTeamId)).padStart(3)} ${idPart}`,
       );
     }
   }
@@ -642,7 +643,7 @@ export default function stringify(
     const forfeitedMatches = options?.forfeitedMatches ?? [];
     for (const fm of forfeitedMatches) {
       lines.push(
-        `330 ${fm.type} ${String(Number(fm.round)).padStart(3)} ${String(Number(fm.whiteTeamId)).padStart(3)} ${String(Number(fm.blackTeamId)).padStart(3)}`,
+        `330 ${fm.type} ${String(fm.round).padStart(3)} ${String(Number(fm.whiteTeamId)).padStart(3)} ${String(Number(fm.blackTeamId)).padStart(3)}`,
       );
     }
   }

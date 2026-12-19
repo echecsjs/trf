@@ -13,6 +13,8 @@ import type {
   TournamentData,
 } from '../types.js';
 
+const BYTE_ORDER_MARK = '\u{FEFF}';
+
 function fixture(name: string): string {
   return readFileSync(
     path.join(import.meta.dirname, 'fixtures', `${name}.trf`),
@@ -39,7 +41,7 @@ describe('parse — failure cases', () => {
   });
 
   it('strips BOM before parsing', () => {
-    const result = parse('\u{FEFF}012 My Tournament\nXXR 5\n');
+    const result = parse(`${BYTE_ORDER_MARK}012 My Tournament\nXXR 5\n`);
     expect(result).not.toBeNull();
     expect(result?.metadata?.name).toBe('My Tournament');
   });
