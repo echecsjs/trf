@@ -114,6 +114,7 @@ const JAVAFO_TITLE_MAP = new Map<string, Title>([
 // Internal per-player round entry used during parsing before building CompletedRound[].
 interface RawRoundEntry {
   color: 'b' | 'w' | '-';
+  // eslint-disable-next-line unicorn/no-null -- null marks a bye with no opponent (public data shape)
   opponentId: string | null;
   result: ResultCode;
   round: number;
@@ -1260,6 +1261,7 @@ function processTag(
 export default function parse(
   input: string,
   options?: ParseOptions,
+  // eslint-disable-next-line unicorn/no-null -- null signals a parse failure (public API)
 ): TournamentData | null {
   const content = input.replace(/^\u{FEFF}/u, '').trim();
 

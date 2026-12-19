@@ -39,6 +39,7 @@ interface ForfeitedMatch {
 
 interface OutOfOrderLineup {
   opponentTeamId: string;
+  // eslint-disable-next-line unicorn/no-null -- null marks an absent entry (public data shape)
   playerIds: (string | null)[];
   round: number;
   teamId: string;
@@ -47,6 +48,7 @@ interface OutOfOrderLineup {
 interface TeamPairingAllocatedBye {
   gamePoints: number;
   matchPoints: number;
+  // eslint-disable-next-line unicorn/no-null -- null marks an absent entry (public data shape)
   teamIdPerRound: (string | null)[];
 }
 
@@ -60,6 +62,7 @@ interface TeamRoundResult {
 }
 
 interface TeamRoundResult801 {
+  // eslint-disable-next-line unicorn/no-null -- null marks a bye with no opponent (public data shape)
   opponentId: string | null;
   raw: string;
   round: number;
@@ -70,6 +73,7 @@ interface TeamRoundResult802 {
   color?: 'b' | 'w';
   forfeit?: boolean;
   gamePoints: number;
+  // eslint-disable-next-line unicorn/no-null -- null marks a bye with no opponent (public data shape)
   opponentId: string | null;
   round: number;
   type?: 'FPB' | 'HPB' | 'PAB' | 'ZPB';
